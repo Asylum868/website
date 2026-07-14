@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Asylum Entertainment Media — professional photography, videography, event coverage, portraits, and creative media production in Trinidad and Tobago." />
+  <meta name="keywords" content="photography, videography, Trinidad, Tobago, event photography, portraits, media production" />
+  <meta name="theme-color" content="#050507" />
+  <title>Asylum Entertainment Media</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --black: #050507;
+      --black-2: #0d0d12;
+      --surface: rgba(18, 18, 28, .78);
+      --surface-2: rgba(255,255,255,.055);
+      --text: #f7f7fb;
+      --muted: #b9b9c9;
+      --yellow: #ffe600;
+      --green: #39ff14;
+      --violet: #a855f7;
+      --red: #ff294d;
+      --cyan: #00e7ff;
+      --line: rgba(255,255,255,.12);
+      --radius: 22px;
+      --shadow: 0 24px 70px rgba(0,0,0,.45);
+      --gradient: linear-gradient(110deg, var(--yellow), var(--green), var(--cyan), var(--violet), var(--red));
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(168,85,247,.16), transparent 28%),
+        radial-gradient(circle at 90% 20%, rgba(57,255,20,.11), transparent 26%),
+        radial-gradient(circle at 50% 90%, rgba(255,41,77,.12), transparent 30%),
+        var(--black);
+      color: var(--text);
+      font-family: "Montserrat", sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .13;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent);
+    }
+
+    img, video { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    section { scroll-margin-top: 92px; }
+
+    .container { width: min(1180px, calc(100% - 34px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      font-size: .78rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--gradient);
+      box-shadow: 0 0 16px var(--green);
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+    .gradient-text {
+      color: transparent;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      background-size: 220% 220%;
+      animation: gradientMove 7s ease infinite;
+    }
+    .section-copy { color: var(--muted); line-height: 1.9; max-width: 690px; }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 1000;
+      background: rgba(5,5,7,.72);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(18px);
+      transition: .3s ease;
+    }
+    .site-header.scrolled { box-shadow: 0 14px 45px rgba(0,0,0,.32); }
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: max-content;
+    }
+    .logo-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: #050507;
+      font-weight: 900;
+      font-size: 1.15rem;
+      background: var(--gradient);
+      background-size: 250% 250%;
+      box-shadow: 0 0 30px rgba(168,85,247,.4);
+      animation: gradientMove 7s ease infinite;
+      overflow: hidden;
+    }
+    .logo-mark img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-text strong { display:block; font-size: .92rem; letter-spacing: .04em; }
+    .brand-text span { color: var(--muted); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links a {
+      padding: 10px 12px;
+      border-radius: 12px;
+      color: #ddddE7;
+      font-size: .84rem;
+      font-weight: 700;
+      transition: .25s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #050507;
+      background: var(--yellow);
+      box-shadow: 0 0 20px rgba(255,230,0,.25);
+    }
+    .nav-links .nav-contact {
+      background: var(--gradient);
+      background-size: 220% 220%;
+      color: #050507;
+      animation: gradientMove 7s ease infinite;
+    }
+    .menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      color: white;
+      background: var(--surface-2);
+      border-radius: 13px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      padding: 128px 0 74px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      line-height: .92;
+      letter-spacing: -.04em;
+      margin-bottom: 24px;
+    }
+    .hero p { color: var(--muted); line-height: 1.9; max-width: 660px; font-size: 1.03rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .btn {
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 15px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 800;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .btn:hover { transform: translateY(-4px); }
+    .btn-primary {
+      color: #050507;
+      background: var(--gradient);
+      background-size: 240% 240%;
+      animation: gradientMove 7s ease infinite;
+      box-shadow: 0 14px 38px rgba(168,85,247,.25);
+    }
+    .btn-outline {
+      border-color: var(--line);
+      background: rgba(255,255,255,.045);
+      color: white;
+    }
+    .btn-outline:hover { border-color: var(--green); box-shadow: 0 0 25px rgba(57,255,20,.16); }
+
+    .hero-visual {
+      position: relative;
+      min-height: 600px;
+    }
+    .hero-card {
+      position: absolute;
+      inset: 30px 0 0 38px;
+      border-radius: 34px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: var(--shadow), 0 0 50px rgba(168,85,247,.18);
+      transform: rotate(2deg);
+      background: #111;
+    }
+    .hero-card img { width:100%; height:100%; object-fit:cover; }
+    .hero-card::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(to top, rgba(5,5,7,.86), transparent 50%);
+    }
+    .floating-badge {
+      position: absolute;
+      z-index: 3;
+      left: 0;
+      bottom: 62px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(10,10,14,.75);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      animation: float 4s ease-in-out infinite;
+    }
+    .floating-badge strong { display: block; font-size: 1.3rem; color: var(--yellow); }
+    .floating-badge span { color: var(--muted); font-size: .8rem; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 14px;
+      margin-top: 48px;
+    }
+    .stat {
+      padding: 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      text-align: center;
+    }
+    .stat strong { display:block; font-size: 1.35rem; color: var(--green); }
+    .stat span { color:var(--muted); font-size:.75rem; }
+
+    .about-section, .services-section, .gallery-section, .video-section, .upcoming-section { padding: 100px 0; }
+    .about-grid {
+      display:grid;
+      grid-template-columns: .95fr 1.05fr;
+      align-items:center;
+      gap: 60px;
+    }
+    .about-image {
+      position:relative;
+      border-radius: 30px;
+      min-height: 560px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .about-image img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+    .about-image::after {
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(145deg, rgba(255,230,0,.08), rgba(168,85,247,.18));
+    }
+    .feature-list { display:grid; gap:14px; margin:28px 0; }
+    .feature {
+      display:flex; gap:13px; align-items:flex-start;
+      padding:16px;
+      border:1px solid var(--line);
+      background:var(--surface-2);
+      border-radius:17px;
+    }
+    .feature i { color:var(--yellow); margin-top:4px; }
+    .feature strong { display:block; margin-bottom:5px; }
+    .feature span { color:var(--muted); line-height:1.6; font-size:.9rem; }
+
+    .services-grid {
+      margin-top:42px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+    .service-card {
+      position:relative;
+      padding:28px;
+      border-radius:22px;
+      border:1px solid var(--line);
+      background:linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+      overflow:hidden;
+      transition:.3s;
+    }
+    .service-card::before {
+      content:"";
+      position:absolute;
+      inset:-1px;
+      z-index:-1;
+      opacity:0;
+      background:var(--gradient);
+      transition:.3s;
+    }
+    .service-card:hover { transform:translateY(-8px); border-color:transparent; }
+    .service-card:hover::before { opacity:.65; }
+    .service-card i { font-size:2rem; color:var(--green); margin-bottom:18px; }
+    .service-card h3 { margin-bottom:10px; }
+    .service-card p { color:var(--muted); line-height:1.7; font-size:.9rem; }
+
+    .gallery-toolbar {
+      display:flex; justify-content:space-between; gap:18px; align-items:end; margin-bottom:34px;
+    }
+    .gallery-grid {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px;
+    }
+    .media-card {
+      position:relative;
+      min-height:260px;
+      border-radius:19px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      background:
+        linear-gradient(145deg, rgba(168,85,247,.13), rgba(57,255,20,.05)),
+        #101017;
+      isolation:isolate;
+    }
+    .media-card:nth-child(5n+1) { grid-row:span 2; }
+    .media-card img, .media-card video { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+    .media-card::after {
+      content:"";
+      position:absolute; inset:0; z-index:1;
+      background:linear-gradient(to top, rgba(0,0,0,.78), transparent 55%);
+      pointer-events:none;
+    }
+    .media-info {
+      position:absolute; z-index:2; left:16px; right:16px; bottom:14px;
+      display:flex; justify-content:space-between; align-items:end; gap:10px;
+    }
+    .media-info h4 { font-size:.92rem; }
+    .media-info span { color:#d0d0dc; font-size:.72rem; }
+    .placeholder {
+      position:absolute; inset:0;
+      display:grid; place-items:center; text-align:center;
+      color:#858596; padding:24px;
+    }
+    .placeholder i { font-size:2rem; margin-bottom:10px; color:var(--violet); }
+    .play-badge {
+      position:absolute; z-index:3; top:14px; right:14px;
+      width:42px; height:42px; border-radius:50%;
+      display:grid; place-items:center;
+      background:rgba(0,0,0,.6);
+      border:1px solid rgba(255,255,255,.2);
+    }
+
+    .video-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:34px;
+    }
+    .video-grid .media-card { aspect-ratio:16/10; min-height:0; }
+
+    .cta-section { padding: 60px 0 105px; }
+    .cta-box {
+      position:relative;
+      overflow:hidden;
+      padding:clamp(34px,6vw,72px);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:32px;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255,230,0,.18), transparent 30%),
+        radial-gradient(circle at 85% 20%, rgba(168,85,247,.25), transparent 28%),
+        radial-gradient(circle at 75% 85%, rgba(255,41,77,.18), transparent 28%),
+        #0b0b11;
+      text-align:center;
+      box-shadow:var(--shadow);
+    }
+    .cta-box h2 {
+      font-family:"Playfair Display",serif;
+      font-size:clamp(2rem,5vw,4.6rem);
+      line-height:1.05;
+      max-width:900px;
+      margin:0 auto 18px;
+    }
+    .cta-box p { color:var(--muted); max-width:700px; margin:auto; line-height:1.8; }
+    .cta-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin-top:26px; }
+
+    footer {
+      border-top:1px solid var(--line);
+      padding:68px 0 25px;
+      background:rgba(0,0,0,.25);
+    }
+    .footer-grid {
+      display:grid;
+      grid-template-columns:1.35fr repeat(3,1fr);
+      gap:40px;
+    }
+    .footer-brand p { color:var(--muted); line-height:1.8; margin:18px 0 22px; max-width:400px; }
+    .socials { display:flex; flex-wrap:wrap; gap:10px; }
+    .socials a {
+      width:42px; height:42px; border-radius:13px;
+      display:grid; place-items:center;
+      background:var(--surface-2); border:1px solid var(--line);
+      transition:.25s;
+    }
+    .socials a:hover { transform:translateY(-4px); color:#050507; background:var(--green); }
+    .footer-col h4 { margin-bottom:17px; color:var(--yellow); }
+    .footer-col a { display:block; color:var(--muted); margin:11px 0; font-size:.9rem; }
+    .footer-col a:hover { color:var(--green); }
+    .copyright {
+      margin-top:45px; padding-top:20px; border-top:1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-between; gap:20px;
+      color:#858596; font-size:.82rem;
+    }
+    .admin-trigger {
+      border:0; background:none; color:#858596;
+    }
+    .admin-trigger:hover { color:var(--yellow); }
+
+    .reveal { opacity:0; transform:translateY(34px); transition:.8s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+
+    /* Admin */
+    .admin-overlay {
+      position:fixed; inset:0; z-index:3000;
+      display:none; align-items:center; justify-content:center;
+      padding:18px; background:rgba(0,0,0,.82); backdrop-filter:blur(12px);
+    }
+    .admin-overlay.open { display:flex; }
+    .admin-panel {
+      width:min(1100px,100%); max-height:92vh; overflow:auto;
+      background:#0d0d14; border:1px solid var(--line);
+      border-radius:26px; box-shadow:var(--shadow);
+    }
+    .admin-head {
+      position:sticky; top:0; z-index:4;
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      padding:20px 22px; background:rgba(13,13,20,.94);
+      backdrop-filter:blur(16px); border-bottom:1px solid var(--line);
+    }
+    .admin-head h3 { color:var(--green); }
+    .icon-btn {
+      width:42px; height:42px; border-radius:12px;
+      border:1px solid var(--line); background:var(--surface-2); color:white;
+    }
+    .admin-body { padding:22px; }
+    .login-box { max-width:480px; margin:40px auto; }
+    .admin-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px; }
+    .admin-tab {
+      border:1px solid var(--line); background:var(--surface-2); color:white;
+      padding:10px 14px; border-radius:12px;
+    }
+    .admin-tab.active { background:var(--yellow); color:#050507; }
+    .admin-section { display:none; }
+    .admin-section.active { display:block; }
+    .form-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .field { display:grid; gap:7px; }
+    .field.full { grid-column:1/-1; }
+    .field label { font-size:.78rem; color:#cfcfdb; font-weight:700; }
+    .field input, .field textarea, .field select {
+      width:100%; padding:13px 14px; color:white;
+      border:1px solid var(--line); border-radius:12px;
+      background:#15151e; outline:none;
+    }
+    .field input:focus, .field textarea:focus { border-color:var(--green); }
+    .field textarea { min-height:110px; resize:vertical; }
+    .admin-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+    .small-note { color:var(--muted); font-size:.8rem; line-height:1.6; margin-top:10px; }
+    .upload-list {
+      display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:18px;
+    }
+    .upload-item {
+      border:1px solid var(--line); border-radius:15px; padding:12px; background:var(--surface-2);
+    }
+    .upload-item img, .upload-item video { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:10px; }
+    .upload-item strong { display:block; margin:9px 0 4px; font-size:.8rem; }
+    .upload-item button { width:100%; margin-top:8px; padding:8px; border:0; border-radius:9px; color:white; background:#831b32; }
+
+    .toast {
+      position:fixed; z-index:5000; right:18px; bottom:18px;
+      padding:14px 18px; border-radius:13px;
+      background:#12121a; border:1px solid var(--green);
+      box-shadow:var(--shadow); transform:translateY(30px); opacity:0; pointer-events:none;
+      transition:.3s;
+    }
+    .toast.show { opacity:1; transform:none; }
+
+    @keyframes gradientMove { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+    @media (max-width: 980px) {
+      .menu-btn { display:grid; place-items:center; }
+      .nav-links {
+        position:absolute; left:17px; right:17px; top:86px;
+        display:none; flex-direction:column; align-items:stretch;
+        background:#0d0d14; border:1px solid var(--line); border-radius:20px; padding:12px;
+      }
+      .nav-links.open { display:flex; }
+      .hero-grid, .about-grid { grid-template-columns:1fr; }
+      .hero-visual { min-height:520px; max-width:650px; width:100%; margin:auto; }
+      .services-grid { grid-template-columns:repeat(2,1fr); }
+      .gallery-grid { grid-template-columns:repeat(3,1fr); }
+      .video-grid { grid-template-columns:repeat(2,1fr); }
+      .footer-grid { grid-template-columns:repeat(2,1fr); }
+      .upload-list { grid-template-columns:repeat(3,1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .brand-text { display:none; }
+      .hero { padding-top:112px; }
+      .hero h1 { font-size:clamp(2.8rem,16vw,4.7rem); }
+      .hero-visual { min-height:430px; }
+      .hero-card { inset:20px 6px 0 26px; }
+      .stats { grid-template-columns:repeat(2,1fr); }
+      .services-grid, .gallery-grid, .video-grid, .footer-grid, .form-grid { grid-template-columns:1fr; }
+      .gallery-grid .media-card:nth-child(5n+1) { grid-row:auto; }
+      .media-card { min-height:330px; }
+      .gallery-toolbar, .copyright { align-items:flex-start; flex-direction:column; }
+      .about-image { min-height:430px; }
+      .upload-list { grid-template-columns:repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="Asylum Entertainment Media home">
+        <div class="logo-mark" id="logoMark">AE</div>
+        <div class="brand-text">
+          <strong>ASYLUM ENTERTAINMENT</strong>
+          <span>Media • Photography • Film</span>
+        </div>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#videos">Videos</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#upcoming">Upcoming</a>
+        <a href="#" class="nav-contact whatsapp-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Visual storytelling with impact</span>
+          <h1 id="heroTitle">Your Story.<br><span class="gradient-text">Captured Boldly.</span></h1>
+          <p id="heroText">Asylum Entertainment Media creates unforgettable photography, cinematic video, event coverage, portraits, and branded content designed to make people stop, feel, and remember.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary whatsapp-link" href="#"><i class="fa-brands fa-whatsapp"></i> Contact Us</a>
+            <a class="btn btn-outline" href="#gallery"><i class="fa-regular fa-images"></i> View Gallery</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><strong>100%</strong><span>Creative Focus</span></div>
+            <div class="stat"><strong>4K</strong><span>Video Delivery</span></div>
+            <div class="stat"><strong>20+</strong><span>Gallery Slots</span></div>
+            <div class="stat"><strong>24/7</strong><span>WhatsApp Enquiries</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-card">
+            <img id="heroImage" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85" alt="Professional camera and photographer">
+          </div>
+          <div class="floating-badge">
+            <strong>Premium Media</strong>
+            <span>Photography • Video • Events</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-image reveal">
+          <img id="aboutImage" src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1200&q=85" alt="Photographer at work">
+        </div>
+
+        <div class="reveal">
+          <span class="eyebrow">What can you achieve?</span>
+          <h2 class="section-title">Create an image people <span class="gradient-text">cannot ignore.</span></h2>
+          <p class="section-copy" id="aboutText">With Asylum Entertainment Media, you can transform ordinary moments into premium visual experiences. We combine creative direction, lighting, emotion, composition, and professional editing to help individuals, brands, artists, and events look unforgettable.</p>
+
+          <div class="feature-list">
+            <div class="feature">
+              <i class="fa-solid fa-bolt"></i>
+              <div><strong>Build stronger attention</strong><span>Professional visuals create trust faster and make your brand appear more established.</span></div>
+            </div>
+            <div class="feature">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <div><strong>Turn moments into memories</strong><span>We preserve emotion, atmosphere, and personality—not just pictures.</span></div>
+            </div>
+            <div class="feature">
+              <i class="fa-solid fa-chart-line"></i>
+              <div><strong>Grow your online presence</strong><span>Scroll-stopping images and videos give your social media and promotions more impact.</span></div>
+            </div>
+          </div>
+
+          <a class="btn btn-primary whatsapp-link" href="#"><i class="fa-brands fa-whatsapp"></i> Request Information</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section" id="services">
+      <div class="container">
+        <span class="eyebrow">Our services</span>
+        <h2 class="section-title">Creative services built for <span class="gradient-text">real impact.</span></h2>
+        <p class="section-copy">Choose a complete visual solution for personal milestones, events, entertainment, social media, or business promotion.</p>
+
+        <div class="services-grid">
+          <article class="service-card reveal"><i class="fa-solid fa-camera-retro"></i><h3>Portrait Photography</h3><p>Studio, outdoor, fashion, birthday, graduation, lifestyle, and personal branding sessions.</p></article>
+          <article class="service-card reveal"><i class="fa-solid fa-champagne-glasses"></i><h3>Event Coverage</h3><p>Professional photography for parties, weddings, concerts, launches, corporate events, and celebrations.</p></article>
+          <article class="service-card reveal"><i class="fa-solid fa-video"></i><h3>Videography</h3><p>Cinematic event films, music visuals, promotional videos, interviews, reels, and social content.</p></article>
+          <article class="service-card reveal"><i class="fa-solid fa-palette"></i><h3>Creative Editing</h3><p>Professional retouching, color grading, image cleanup, background replacement, and final delivery.</p></article>
+          <article class="service-card reveal"><i class="fa-solid fa-bullhorn"></i><h3>Brand Content</h3><p>Visual campaigns, branded photo sessions, product content, and media packages for businesses.</p></article>
+          <article class="service-card reveal"><i class="fa-solid fa-film"></i><h3>Entertainment Media</h3><p>Artist visuals, event promos, short films, trailers, behind-the-scenes coverage, and creative direction.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="gallery-toolbar">
+          <div>
+            <span class="eyebrow">Photo gallery</span>
+            <h2 class="section-title">Twenty frames for your <span class="gradient-text">best work.</span></h2>
+          </div>
+          <button class="btn btn-outline admin-trigger"><i class="fa-solid fa-cloud-arrow-up"></i> Manage Uploads</button>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <section class="video-section" id="videos">
+      <div class="container">
+        <span class="eyebrow">Video showcase</span>
+        <h2 class="section-title">Show your stories in <span class="gradient-text">motion.</span></h2>
+        <p class="section-copy">Upload trailers, event highlights, music videos, behind-the-scenes footage, and client showcases from the dashboard.</p>
+        <div class="video-grid" id="videoGrid"></div>
+      </div>
+    </section>
+
+    <section class="upcoming-section" id="upcoming">
+      <div class="container">
+        <span class="eyebrow">Upcoming</span>
+        <h2 class="section-title">New projects are <span class="gradient-text">coming alive.</span></h2>
+        <p class="section-copy">Use this area for upcoming events, mini sessions, specials, new productions, booking dates, or announcements. The text can be updated from the admin dashboard.</p>
+      </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+      <div class="container">
+        <div class="cta-box reveal">
+          <h2 id="ctaTitle">People remember how your visuals made them feel.</h2>
+          <p id="ctaText">Do not let another important moment, event, or business opportunity pass with ordinary content. Give your story the attention it deserves.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary whatsapp-link" href="#"><i class="fa-brands fa-whatsapp"></i> Book on WhatsApp</a>
+            <a class="btn btn-outline" href="#services"><i class="fa-solid fa-layer-group"></i> Explore Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand">
+            <div class="logo-mark">AE</div>
+            <div class="brand-text"><strong>ASYLUM ENTERTAINMENT</strong><span>Media</span></div>
+          </a>
+          <p>Bold photography, cinematic video, and creative media designed to make every person, brand, and event unforgettable.</p>
+          <div class="socials">
+            <a id="facebookLink" href="https://facebook.com/" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a id="instagramLink" href="https://instagram.com/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a id="youtubeLink" href="https://youtube.com/" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a id="tiktokLink" href="https://tiktok.com/" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a class="whatsapp-link" href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#services">Link 1 — Portraits</a>
+          <a href="#services">Link 2 — Events</a>
+          <a href="#services">Link 3 — Videography</a>
+          <a href="#services">Link 4 — Retouching</a>
+          <a href="#services">Link 5 — Brand Content</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#videos">Videos</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Information</h4>
+          <a href="#upcoming">Upcoming</a>
+          <a href="#" onclick="alert('Add your privacy policy page URL here.'); return false;">Privacy Policy</a>
+          <a href="#" class="whatsapp-link">Contact</a>
+          <a href="mailto:info@asylumentertainmentmedia.com">Email Us</a>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <span>© 2026 Asylum Entertainment Media. All Rights Reserved.</span>
+        <button class="admin-trigger"><i class="fa-solid fa-lock"></i> Admin Dashboard</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin Dashboard -->
+  <div class="admin-overlay" id="adminOverlay" aria-hidden="true">
+    <div class="admin-panel">
+      <div class="admin-head">
+        <div><h3>Asylum Admin Dashboard</h3><small style="color:var(--muted)">Manage website content and media</small></div>
+        <button class="icon-btn" id="closeAdmin" aria-label="Close dashboard"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="admin-body">
+        <div id="loginView" class="login-box">
+          <div class="field">
+            <label>Admin Password</label>
+            <input id="adminPassword" type="password" placeholder="Enter password">
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-primary" id="loginBtn"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+          </div>
+          <p class="small-note">Default demo password: <strong>asylum2026</strong>. Change it in the Settings tab. This dashboard stores content in this browser only.</p>
+        </div>
+
+        <div id="dashboardView" hidden>
+          <div class="admin-tabs">
+            <button class="admin-tab active" data-tab="contentAdmin">Page Content</button>
+            <button class="admin-tab" data-tab="photoAdmin">Photo Uploads</button>
+            <button class="admin-tab" data-tab="videoAdmin">Video Uploads</button>
+            <button class="admin-tab" data-tab="settingsAdmin">Settings</button>
+          </div>
+
+          <section class="admin-section active" id="contentAdmin">
+            <div class="form-grid">
+              <div class="field full"><label>Hero Heading</label><input id="editHeroTitle"></div>
+              <div class="field full"><label>Hero Description</label><textarea id="editHeroText"></textarea></div>
+              <div class="field"><label>Hero Image URL</label><input id="editHeroImage"></div>
+              <div class="field"><label>About Image URL</label><input id="editAboutImage"></div>
+              <div class="field full"><label>About Text</label><textarea id="editAboutText"></textarea></div>
+              <div class="field full"><label>CTA Heading</label><input id="editCtaTitle"></div>
+              <div class="field full"><label>CTA Text</label><textarea id="editCtaText"></textarea></div>
+            </div>
+            <div class="admin-actions"><button class="btn btn-primary" id="saveContent">Save Page Content</button></div>
+          </section>
+
+          <section class="admin-section" id="photoAdmin">
+            <div class="form-grid">
+              <div class="field"><label>Photo Slot (1–20)</label><select id="photoSlot"></select></div>
+              <div class="field"><label>Photo Title</label><input id="photoTitle" placeholder="Wedding Portrait"></div>
+              <div class="field full"><label>Select Image</label><input id="photoFile" type="file" accept="image/*"></div>
+            </div>
+            <div class="admin-actions"><button class="btn btn-primary" id="uploadPhoto">Upload Photo</button></div>
+            <div class="upload-list" id="photoUploadList"></div>
+          </section>
+
+          <section class="admin-section" id="videoAdmin">
+            <div class="form-grid">
+              <div class="field"><label>Video Slot (1–8)</label><select id="videoSlot"></select></div>
+              <div class="field"><label>Video Title</label><input id="videoTitle" placeholder="Event Highlight"></div>
+              <div class="field full"><label>Select Video</label><input id="videoFile" type="file" accept="video/*"></div>
+            </div>
+            <div class="admin-actions"><button class="btn btn-primary" id="uploadVideo">Upload Video</button></div>
+            <p class="small-note">Large videos can exceed browser storage limits. For a live production site, connect the dashboard to cloud storage such as Firebase, Supabase, Cloudinary, or your hosting server.</p>
+            <div class="upload-list" id="videoUploadList"></div>
+          </section>
+
+          <section class="admin-section" id="settingsAdmin">
+            <div class="form-grid">
+              <div class="field"><label>WhatsApp Number</label><input id="editWhatsapp" placeholder="18682977312"></div>
+              <div class="field"><label>WhatsApp Default Message</label><input id="editWhatsappMessage"></div>
+              <div class="field"><label>Facebook URL</label><input id="editFacebook"></div>
+              <div class="field"><label>Instagram URL</label><input id="editInstagram"></div>
+              <div class="field"><label>YouTube URL</label><input id="editYoutube"></div>
+              <div class="field"><label>TikTok URL</label><input id="editTiktok"></div>
+              <div class="field"><label>New Admin Password</label><input id="newPassword" type="password" placeholder="Leave blank to keep current"></div>
+              <div class="field"><label>Custom Logo Image</label><input id="logoFile" type="file" accept="image/*"></div>
+            </div>
+            <div class="admin-actions">
+              <button class="btn btn-primary" id="saveSettings">Save Settings</button>
+              <button class="btn btn-outline" id="resetSite">Reset Website Data</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULTS = {
+      heroTitle: 'Your Story.<br><span class="gradient-text">Captured Boldly.</span>',
+      heroText: 'Asylum Entertainment Media creates unforgettable photography, cinematic video, event coverage, portraits, and branded content designed to make people stop, feel, and remember.',
+      heroImage: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85',
+      aboutImage: 'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1200&q=85',
+      aboutText: 'With Asylum Entertainment Media, you can transform ordinary moments into premium visual experiences. We combine creative direction, lighting, emotion, composition, and professional editing to help individuals, brands, artists, and events look unforgettable.',
+      ctaTitle: 'People remember how your visuals made them feel.',
+      ctaText: 'Do not let another important moment, event, or business opportunity pass with ordinary content. Give your story the attention it deserves.',
+      whatsapp: '18682977312',
+      whatsappMessage: 'Hello Asylum Entertainment Media, I would like information about your photography and video services.',
+      facebook: 'https://facebook.com/',
+      instagram: 'https://instagram.com/',
+      youtube: 'https://youtube.com/',
+      tiktok: 'https://tiktok.com/',
+      password: 'asylum2026',
+      logoData: ''
+    };
+
+    const $ = (s, parent=document) => parent.querySelector(s);
+    const $$ = (s, parent=document) => [...parent.querySelectorAll(s)];
+    const state = {...DEFAULTS, ...JSON.parse(localStorage.getItem('asylumSettings') || '{}')};
+
+    function saveState() {
+      localStorage.setItem('asylumSettings', JSON.stringify(state));
+    }
+
+    function toast(message) {
+      const el = $('#toast');
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function applyContent() {
+      $('#heroTitle').innerHTML = state.heroTitle;
+      $('#heroText').textContent = state.heroText;
+      $('#heroImage').src = state.heroImage;
+      $('#aboutImage').src = state.aboutImage;
+      $('#aboutText').textContent = state.aboutText;
+      $('#ctaTitle').textContent = state.ctaTitle;
+      $('#ctaText').textContent = state.ctaText;
+
+      const wa = `https://wa.me/${state.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(state.whatsappMessage)}`;
+      $$('.whatsapp-link').forEach(a => { a.href = wa; a.target = '_blank'; a.rel = 'noopener'; });
+      $('#facebookLink').href = state.facebook;
+      $('#instagramLink').href = state.instagram;
+      $('#youtubeLink').href = state.youtube;
+      $('#tiktokLink').href = state.tiktok;
+
+      if (state.logoData) {
+        $$('.logo-mark').forEach(el => el.innerHTML = `<img src="${state.logoData}" alt="Asylum logo">`);
+      }
+    }
+
+    // IndexedDB media storage
+    let db;
+    const dbRequest = indexedDB.open('AsylumMediaDB', 1);
+    dbRequest.onupgradeneeded = e => {
+      db = e.target.result;
+      if (!db.objectStoreNames.contains('media')) {
+        db.createObjectStore('media', { keyPath: 'id' });
+      }
+    };
+    dbRequest.onsuccess = e => { db = e.target.result; renderAllMedia(); };
+    dbRequest.onerror = () => toast('Browser storage could not be opened.');
+
+    function putMedia(record) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('media', 'readwrite');
+        tx.objectStore('media').put(record);
+        tx.oncomplete = resolve;
+        tx.onerror = reject;
+      });
+    }
+
+    function getAllMedia() {
+      return new Promise((resolve, reject) => {
+        if (!db) return resolve([]);
+        const tx = db.transaction('media', 'readonly');
+        const req = tx.objectStore('media').getAll();
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = reject;
+      });
+    }
+
+    function deleteMedia(id) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('media', 'readwrite');
+        tx.objectStore('media').delete(id);
+        tx.oncomplete = resolve;
+        tx.onerror = reject;
+      });
+    }
+
+    function mediaPlaceholder(type, slot) {
+      return `
+        <div class="media-card reveal">
+          <div class="placeholder">
+            <div><i class="fa-solid ${type === 'photo' ? 'fa-image' : 'fa-video'}"></i><br>${type === 'photo' ? 'Photo' : 'Video'} Slot ${slot}</div>
+          </div>
+          ${type === 'video' ? '<span class="play-badge"><i class="fa-solid fa-play"></i></span>' : ''}
+          <div class="media-info"><div><h4>Ready for upload</h4><span>Use Admin Dashboard</span></div></div>
+        </div>`;
+    }
+
+    async function renderAllMedia() {
+      const all = await getAllMedia();
+      const photos = Object.fromEntries(all.filter(x => x.type === 'photo').map(x => [x.slot, x]));
+      const videos = Object.fromEntries(all.filter(x => x.type === 'video').map(x => [x.slot, x]));
+
+      $('#galleryGrid').innerHTML = Array.from({length:20}, (_,i) => {
+        const slot = i + 1, item = photos[slot];
+        if (!item) return mediaPlaceholder('photo', slot);
+        const url = URL.createObjectURL(item.blob);
+        return `<article class="media-card reveal">
+          <img src="${url}" alt="${escapeHtml(item.title || `Gallery photo ${slot}`)}" loading="lazy">
+          <div class="media-info"><div><h4>${escapeHtml(item.title || `Photo ${slot}`)}</h4><span>Asylum Entertainment Media</span></div></div>
+        </article>`;
+      }).join('');
+
+      $('#videoGrid').innerHTML = Array.from({length:8}, (_,i) => {
+        const slot = i + 1, item = videos[slot];
+        if (!item) return mediaPlaceholder('video', slot);
+        const url = URL.createObjectURL(item.blob);
+        return `<article class="media-card reveal">
+          <video src="${url}" controls preload="metadata"></video>
+          <div class="media-info"><div><h4>${escapeHtml(item.title || `Video ${slot}`)}</h4><span>Video showcase</span></div></div>
+        </article>`;
+      }).join('');
+
+      renderUploadLists(all);
+      observeReveals();
+    }
+
+    function escapeHtml(text='') {
+      return text.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+    }
+
+    function renderUploadLists(all) {
+      const make = (type) => all.filter(x => x.type === type).sort((a,b)=>a.slot-b.slot).map(item => {
+        const url = URL.createObjectURL(item.blob);
+        return `<div class="upload-item">
+          ${type === 'photo' ? `<img src="${url}" alt="">` : `<video src="${url}" muted></video>`}
+          <strong>Slot ${item.slot}: ${escapeHtml(item.title || 'Untitled')}</strong>
+          <button data-delete="${item.id}">Delete</button>
+        </div>`;
+      }).join('') || '<p class="small-note">No uploads yet.</p>';
+
+      $('#photoUploadList').innerHTML = make('photo');
+      $('#videoUploadList').innerHTML = make('video');
+
+      $$('[data-delete]').forEach(btn => btn.onclick = async () => {
+        await deleteMedia(btn.dataset.delete);
+        toast('Media deleted.');
+        renderAllMedia();
+      });
+    }
+
+    function observeReveals() {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => e.isIntersecting && e.target.classList.add('visible'));
+      }, {threshold:.12});
+      $$('.reveal').forEach(el => obs.observe(el));
+    }
+
+    // Navigation
+    $('#menuBtn').onclick = () => $('#navLinks').classList.toggle('open');
+    $$('#navLinks a').forEach(a => a.onclick = () => $('#navLinks').classList.remove('open'));
+    window.addEventListener('scroll', () => $('#siteHeader').classList.toggle('scrolled', scrollY > 10));
+
+    // Admin open/close
+    const overlay = $('#adminOverlay');
+    $$('.admin-trigger').forEach(btn => btn.onclick = () => {
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden','false');
+    });
+    $('#closeAdmin').onclick = () => {
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden','true');
+    };
+    overlay.addEventListener('click', e => { if (e.target === overlay) $('#closeAdmin').click(); });
+
+    $('#loginBtn').onclick = () => {
+      if ($('#adminPassword').value === state.password) {
+        $('#loginView').hidden = true;
+        $('#dashboardView').hidden = false;
+        populateAdmin();
+        toast('Admin access granted.');
+      } else toast('Incorrect password.');
+    };
+
+    $$('.admin-tab').forEach(tab => tab.onclick = () => {
+      $$('.admin-tab').forEach(t => t.classList.remove('active'));
+      $$('.admin-section').forEach(s => s.classList.remove('active'));
+      tab.classList.add('active');
+      $('#' + tab.dataset.tab).classList.add('active');
+    });
+
+    function populateAdmin() {
+      $('#editHeroTitle').value = state.heroTitle;
+      $('#editHeroText').value = state.heroText;
+      $('#editHeroImage').value = state.heroImage;
+      $('#editAboutImage').value = state.aboutImage;
+      $('#editAboutText').value = state.aboutText;
+      $('#editCtaTitle').value = state.ctaTitle;
+      $('#editCtaText').value = state.ctaText;
+      $('#editWhatsapp').value = state.whatsapp;
+      $('#editWhatsappMessage').value = state.whatsappMessage;
+      $('#editFacebook').value = state.facebook;
+      $('#editInstagram').value = state.instagram;
+      $('#editYoutube').value = state.youtube;
+      $('#editTiktok').value = state.tiktok;
+    }
+
+    $('#saveContent').onclick = () => {
+      Object.assign(state, {
+        heroTitle: $('#editHeroTitle').value,
+        heroText: $('#editHeroText').value,
+        heroImage: $('#editHeroImage').value,
+        aboutImage: $('#editAboutImage').value,
+        aboutText: $('#editAboutText').value,
+        ctaTitle: $('#editCtaTitle').value,
+        ctaText: $('#editCtaText').value
+      });
+      saveState(); applyContent(); toast('Page content saved.');
+    };
+
+    $('#saveSettings').onclick = () => {
+      Object.assign(state, {
+        whatsapp: $('#editWhatsapp').value,
+        whatsappMessage: $('#editWhatsappMessage').value,
+        facebook: $('#editFacebook').value,
+        instagram: $('#editInstagram').value,
+        youtube: $('#editYoutube').value,
+        tiktok: $('#editTiktok').value
+      });
+      const newPass = $('#newPassword').value.trim();
+      if (newPass) state.password = newPass;
+
+      const logoFile = $('#logoFile').files[0];
+      const finish = () => { saveState(); applyContent(); toast('Settings saved.'); };
+      if (logoFile) {
+        const reader = new FileReader();
+        reader.onload = e => { state.logoData = e.target.result; finish(); };
+        reader.readAsDataURL(logoFile);
+      } else finish();
+    };
+
+    $('#resetSite').onclick = async () => {
+      if (!confirm('Reset all text, settings, images, and videos?')) return;
+      localStorage.removeItem('asylumSettings');
+      if (db) {
+        const tx = db.transaction('media', 'readwrite');
+        tx.objectStore('media').clear();
+        tx.oncomplete = () => location.reload();
+      } else location.reload();
+    };
+
+    async function handleUpload(type) {
+      const file = $(`#${type}File`).files[0];
+      const slot = Number($(`#${type}Slot`).value);
+      const title = $(`#${type}Title`).value.trim();
+      if (!file) return toast(`Select a ${type} file first.`);
+      if (!db) return toast('Storage is still loading.');
+
+      const id = `${type}-${slot}`;
+      try {
+        await putMedia({id, type, slot, title, blob:file, updatedAt:Date.now()});
+        $(`#${type}File`).value = '';
+        $(`#${type}Title`).value = '';
+        toast(`${type === 'photo' ? 'Photo' : 'Video'} uploaded to slot ${slot}.`);
+        renderAllMedia();
+      } catch {
+        toast('Upload failed. The file may be too large for browser storage.');
+      }
+    }
+
+    $('#uploadPhoto').onclick = () => handleUpload('photo');
+    $('#uploadVideo').onclick = () => handleUpload('video');
+
+    $('#photoSlot').innerHTML = Array.from({length:20},(_,i)=>`<option value="${i+1}">Photo Slot ${i+1}</option>`).join('');
+    $('#videoSlot').innerHTML = Array.from({length:8},(_,i)=>`<option value="${i+1}">Video Slot ${i+1}</option>`).join('');
+
+    applyContent();
+    observeReveals();
+  </script>
+</body>
+</html>
